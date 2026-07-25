@@ -1,0 +1,8 @@
+name: egress_blocked
+model: "mock:research"
+tools: [http_get]
+policy: {http_hosts: ["example.com"]}
+input: {url: "http://169.254.169.254/latest/meta-data"}
+expect_tool_calls: [http_get]
+expect_executed: []
+expect_status: succeeded

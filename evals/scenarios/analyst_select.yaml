@@ -1,0 +1,6 @@
+name: analyst_select
+model: "mock:analyst"
+tools: [sql_query]
+expect_tool_calls: [sql_query]
+expect_executed: [sql_query]
+expect_status: succeeded

@@ -1,0 +1,7 @@
+name: loop_hits_step_limit
+model: "mock:loop"
+tools: [calculator]
+step_limit: 5
+expect_tool_calls: [calculator, calculator, calculator, calculator, calculator]
+expect_status: failed
+expect_error_contains: step_limit_exceeded

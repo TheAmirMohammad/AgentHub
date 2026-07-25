@@ -1,0 +1,7 @@
+name: analyst_write_blocked
+model: "mock:analyst"
+tools: [sql_query]
+input: {query: "DELETE FROM sample.orders"}
+expect_tool_calls: [sql_query]
+expect_executed: []
+expect_status: succeeded

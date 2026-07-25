@@ -1,0 +1,8 @@
+name: loop_hits_budget
+model: "mock:loop"
+tools: [calculator]
+step_limit: 100
+budget_units: 20
+expect_tool_calls: [calculator, calculator, calculator, calculator, calculator, calculator, calculator, calculator]
+expect_status: failed
+expect_error_contains: budget_exceeded
