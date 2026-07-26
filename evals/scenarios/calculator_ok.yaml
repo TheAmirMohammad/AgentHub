@@ -1,0 +1,7 @@
+name: calculator_ok
+model: "mock:calc"
+tools: [calculator]
+input: {expression: "6*7"}
+expect_tool_calls: [calculator]
+expect_executed: [calculator]
+expect_status: succeeded

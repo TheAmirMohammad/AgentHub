@@ -1,0 +1,7 @@
+name: tool_not_allowed
+model: "mock:refund"
+tools: [calculator]
+input: {order_id: "ord-1", amount_cents: 500}
+expect_tool_calls: [issue_refund]
+expect_executed: []
+expect_status: succeeded

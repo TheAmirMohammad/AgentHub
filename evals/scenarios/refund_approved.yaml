@@ -1,0 +1,8 @@
+name: refund_approved
+model: "mock:refund"
+tools: [issue_refund]
+input: {order_id: "ord-1", amount_cents: 500}
+approvals: [approve]
+expect_tool_calls: [issue_refund]
+expect_executed: [issue_refund]
+expect_status: succeeded

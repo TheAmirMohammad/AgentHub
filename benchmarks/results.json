@@ -1,0 +1,42 @@
+{
+  "env": {
+    "machine": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "python": "3.14.5",
+    "postgres": "postgres:17 in Docker, same host",
+    "mock_model": true,
+    "date": "2026-11-18"
+  },
+  "throughput": [
+    {
+      "workers": 1,
+      "runs": 200,
+      "seconds": 3.34,
+      "runs_per_sec": 60.0,
+      "steps_per_sec": 179.9
+    },
+    {
+      "workers": 2,
+      "runs": 200,
+      "seconds": 1.89,
+      "runs_per_sec": 105.8,
+      "steps_per_sec": 317.3
+    },
+    {
+      "workers": 4,
+      "runs": 200,
+      "seconds": 1.38,
+      "runs_per_sec": 144.8,
+      "steps_per_sec": 434.4
+    }
+  ],
+  "latency": {
+    "runs": 100,
+    "run_ms_p50": 12.3,
+    "run_ms_p95": 17.6
+  },
+  "recovery": {
+    "lease_seconds": 3,
+    "recovery_seconds": 3.04,
+    "refunds_executed": 1
+  }
+}
