@@ -1,0 +1,50 @@
+x-app: &app
+  build: .
+  environment:
+    AGENTHUB_ADMIN_DATABASE_URL: postgresql://postgres:postgres@db:5432/agenthub
+    AGENTHUB_DATABASE_URL: postgresql://agenthub_app:agenthub_app@db:5432/agenthub
+    AGENTHUB_READONLY_DATABASE_URL: postgresql://agenthub_ro:agenthub_ro@db:5432/agenthub
+    AGENTHUB_REDIS_URL: redis://redis:6379/0
+  depends_on:
+    db: {condition: service_healthy}
+    redis: {condition: service_started}
+
+services:
+  db:
+    image: postgres:17
+    environment: {POSTGRES_PASSWORD: postgres}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 3s
+      retries: 20
+  redis:  # wake-up hint only; the stack still works (slower pickup) without it
+    image: redis:7-alpine
+  bootstrap:  # one-shot: create DB + roles, apply migrations, seed demo tenants and agents
+    <<: *app
+    command: sh -c "agenthub migrate && agenthub seed-demo"
+    restart: "no"
+  api:
+    <<: *app
+    command: agenthub serve
+    ports: ["8000:8000"]
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+  worker:  # scale with: docker compose up --scale worker=3
+    <<: *app
+    command: agenthub worker
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    volumes: [./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro]
+    ports: ["9090:9090"]
+  grafana:
+    image: grafana/grafana:11.2.0
+    environment: {GF_AUTH_ANONYMOUS_ENABLED: "true", GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer}
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["3000:3000"]
+
+volumes: {pgdata: {}}
